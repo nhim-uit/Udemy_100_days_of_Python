@@ -1,0 +1,11 @@
+Flask==2.2.5
+Werkzeug
+Flask-SQLAlchemy
+SQLAlchemy
+Flask-WTF
+WTForms
+Flask-Login
+Flask-Bootstrap
+Flask-CKEditor
+Flask-Gravatar
+gunicorn

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% include 'header.html' %}
+<body>
+    <div class="container">
+        <div class="header_in" style="url('https://plus.unsplash.com/premium_photo-1712016875326-7dbba3f6ec26?q=80&w=1466&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')">
+        {% include 'nav.html' %}
+        <h1 class="title">Welcome to my Blog</h1>
+        </div>
+
+        <div class="content">
+        {% for blog in blogs %}
+        <div class="row">
+            <h2><a href="{{ url_for('get_blog', id=blog.id) }}">{{ blog.title }}</a></h2>
+            <h2>{{ blog.subtitle }}</h2>
+            <div class="inner_content">
+                {{ blog.content }}
+            </div>
+            <span class="post_by">Posted by {{ blog.author }} on {{ blog.date }}</span>
+        </div>
+            <hr>
+        {% endfor %}
+        <div>
+            <a type="button" class="btn btn-primary" href="{{ url_for('create', id=blog.id)}}">Create new posts</a>
+            <a type="button" class="btn btn-primary" href="{{ url_for('prev_blogs') }}">Older posts</a>
+        </div>
+        </div>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>
